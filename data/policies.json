@@ -1,0 +1,114 @@
+[
+  {
+    "policy_id": "star-comprehensive",
+    "insurer": "Star Health",
+    "policy_name": "Star Comprehensive",
+    "uin": "SHAHLIP26044V092526",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/star_comprehensive_wording.pdf",
+        "source_url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Star_Comprehensive_Insurance_Policy_V_21_3a414ab104.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "star-family-health-optima",
+    "insurer": "Star Health",
+    "policy_name": "Family Health Optima",
+    "uin": "SHAHLIP27046V102627",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/star_familyhealth_optima_wording.pdf",
+        "source_url": "https://cdn.starhealth.in/assets/uploads/website-v5/policy-wordings-family-health-optima-insurance-plan_20261209112151.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "niva-reassure-2",
+    "insurer": "Niva Bupa",
+    "policy_name": "ReAssure 2.0",
+    "uin": "NBHHLIP27054V032627",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/niva_reassure_wording.pdf",
+        "source_url": "https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure-2.0-Policy-Wording.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "niva-health-companion",
+    "insurer": "Niva Bupa",
+    "policy_name": "Health Companion",
+    "uin": "NBHHLIP24115V072324",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/niva_healthcompanion_wording.pdf",
+        "source_url": "https://transaction.nivabupa.com/pages/doc/policy_wording/Health-Companion_Variant-1-2-3-EFF_Policy-Wording.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "hdfc-optima-secure",
+    "insurer": "HDFC ERGO",
+    "policy_name": "my:Optima Secure",
+    "uin": "HDFHLIP26058V082526",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/hdfc_optima_secure_wording.pdf",
+        "source_url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "hdfc-optima-restore",
+    "insurer": "HDFC ERGO",
+    "policy_name": "Optima Restore",
+    "uin": "HDFHLIP26055V102526",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/hdfc_optima_restore_wording.pdf",
+        "source_url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_OptimaRestore-811520192624.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "care-supreme",
+    "insurer": "Care Health",
+    "policy_name": "Care Supreme",
+    "uin": "CHIHLIP23128V012223",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/caresupreme_wording.pdf",
+        "source_url": "https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---policy-terms-and-conditions.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  },
+  {
+    "policy_id": "icici-elevate",
+    "insurer": "ICICI Lombard",
+    "policy_name": "Elevate",
+    "uin": "ICIHLIP27062V072627",
+    "files": [
+      {
+        "doc_type": "wording",
+        "path": "data/policies/icici_elevate_wording.pdf",
+        "source_url": "https://www.icicilombard.com/docs/default-source/default-document-library/elevate.pdf"
+      }
+    ],
+    "version_note": "downloaded 2026-12-12"
+  }
+]
