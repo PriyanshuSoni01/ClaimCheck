@@ -1,10 +1,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { z } from "zod";
 import { extractPages } from "../lib/parse/pages";
+import { cleanPages } from "../lib/parse/clean";
+import { splitIntoClauses } from "../lib/parse/split";
+import { splitLongClause } from "../lib/parse/size";
+import { classifySection } from "../lib/parse/classify";
 
-const NEAR_EMPTY_CHARS = 50;
-
+// Validates data/policies.json so a typo fails loudly here, not silently later.
 const policyFileSchema = z.object({
   doc_type: z.enum(["wording", "cis"]),
   path: z.string(),
@@ -22,34 +24,45 @@ const policySchema = z.object({
 const policiesSchema = z.array(policySchema);
 
 async function main() {
-  const repoRoot = path.resolve(import.meta.dirname, "..");
-  const policiesPath = path.join(repoRoot, "data", "policies.json");
-  const pagesDir = path.join(repoRoot, "data", "pages");
+  const registry = policiesSchema.parse(
+    JSON.parse(await readFile("data/policies.json", "utf8"))
+  );
+  await mkdir("data/chunks", { recursive: true });
 
-  const raw = await readFile(policiesPath, "utf-8");
-  const policies = policiesSchema.parse(JSON.parse(raw));
+  for (const policy of registry) {
+    const policyChunks = [];
 
-  await mkdir(pagesDir, { recursive: true });
-
-  for (const policy of policies) {
     for (const file of policy.files) {
-      const pdfPath = path.join(repoRoot, file.path);
-      const pages = await extractPages(pdfPath);
+      const pages = cleanPages(await extractPages(file.path));
+      const clauses = splitIntoClauses(pages);
 
-      const nearEmptyCount = pages.filter(
-        (p) => p.text.trim().length < NEAR_EMPTY_CHARS,
-      ).length;
-
-      const outPath = path.join(
-        pagesDir,
-        `${policy.policy_id}_${file.doc_type}.json`,
-      );
-      await writeFile(outPath, JSON.stringify(pages, null, 2), "utf-8");
-
-      console.log(
-        `${policy.policy_id} ${file.doc_type}: ${pages.length} pages, ${nearEmptyCount} near-empty`,
-      );
+      for (const clause of clauses) {
+        const section_type = classifySection(clause); // one label per clause, shared by its parts
+        for (const part of splitLongClause(clause)) {
+          // Exactly the Qdrant payload from the spec, so tomorrow's ingest just reads this file.
+          policyChunks.push({
+            insurer: policy.insurer,
+            policy_id: policy.policy_id,
+            policy_name: policy.policy_name,
+            doc_type: file.doc_type,
+            section_type,
+            clause_id: part.clause_id,
+            clause_title: part.clause_title,
+            page: part.page,
+            chunk_index: part.chunk_index,
+            text: part.text,
+            source_url: file.source_url,
+          });
+        }
+      }
     }
+
+    await writeFile(`data/chunks/${policy.policy_id}.json`, JSON.stringify(policyChunks, null, 2));
+
+    // Quick health check: how many chunks of each section_type?
+    const byType = new Map<string, number>();
+    for (const c of policyChunks) byType.set(c.section_type, (byType.get(c.section_type) ?? 0) + 1);
+    console.log(`${policy.policy_id}: ${policyChunks.length} chunks`, Object.fromEntries(byType));
   }
 }
 

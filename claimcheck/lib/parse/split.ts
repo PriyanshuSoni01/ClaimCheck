@@ -64,13 +64,13 @@ export function splitIntoClauses(pages: PageText[]): Clause[] {
             if (newSection || isClauseStart(line)) {
                 // cut: save the chunk we were filling, start a new one with this line
                 if (current) clauses.push(current);
-                 let id = `${section}-${clauseNumber(line)}`;
-                 const n = (idCounts.get(id) ?? 0) + 1;
-            idCounts.set(id, n);
+                let id = `${section}-${clauseNumber(line)}`;
+                const n = (idCounts.get(id) ?? 0) + 1;
+                idCounts.set(id, n);
 
-            if (n > 1) {
-                id = `${id}-${n}`;
-            }
+                if (n > 1) {
+                    id = `${id}-${n}`;
+                }
                 current = {
                     clause_id: id,
                     section,
@@ -78,9 +78,11 @@ export function splitIntoClauses(pages: PageText[]): Clause[] {
                     page: page.page,
                     text: line,
                 };
-            } else if (current) {
-                // not a cut: this line belongs to the current chunk
-                current.text += "\n" + line;
+            } else {
+                if (!current) {
+                    current = { section, clause_id: "preamble", clause_title: "Preamble", page: page.page, text: "" };
+                }
+                current.text += (current.text ? "\n" : "") + line;
             }
             // lines before the first clause (cover page, table of contents) are skipped
         }
