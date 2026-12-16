@@ -7,9 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "parse": "tsx scripts/parse.ts"
+    "parse": "tsx scripts/parse.ts",
+    "clause-index": "tsx scripts/clause-index.ts",
+    "check-eval": "tsx scripts/check-eval.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.141",
+    "@qdrant/js-client-rest": "^1.20.0",
+    "ai": "^7.1.7",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
